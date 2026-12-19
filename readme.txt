@@ -4,7 +4,7 @@ Tags: bluesky, mastodon, digest, social media, curation, automation, staging, we
 Requires at least: 6.0
 Tested up to: 7.1.1
 Requires PHP: 7.4
-Stable tag: 5.8.37
+Stable tag: 5.8.39
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,21 @@ Automated digest builder for Bluesky and Mastodon with tabbed admin workflows, i
 Social Digest is a WordPress plugin that automates the aggregation and publication of your decentralized social updates from Bluesky (AT Protocol) and Mastodon (ActivityPub) into publication-ready WordPress digest articles.
 
 == Changelog ==
+
+= 5.8.39 =
+* Hashtag Parsing Edge-Case Fixes & Automated Regression Verification:
+  1. Unified Wildcard & Glossary Precedence: Merged custom glossary and wildcard prefix matching by descending specificity so longer custom rules (like `Apple TV`) always take precedence over shorter wildcards (like `Apple*`), and wildcard suffixes now flow through the full universal formatter.
+  2. Digit-Followed Product Names & Acronym Versions: Added digit lookaheads so OS/product names followed by versions (`#iOS19`, `#macOS15`, `#SteamOS3`, `#LineageOS22`, `#iPhone16`) and acronyms with trailing digits (`#Android17QPR2`, `#4KOLED`, `#Samsung4KTV`) split cleanly.
+  3. Hyphenated Glossary Tokens: Properly formats non-glossary halves of hyphen-attached lowercase tokens (e.g., `#usb__c` -> `USB-C`, `#non__linux` -> `Non-Linux`).
+  4. Expanded Automated Verification & Regression Suite: Upgraded `scripts/verify-all.cjs` to check PHP AST, external JS, inline `<script>` blocks in `includes/*.php`, and version synchronization, and added a standalone zero-dependency PHP regression test suite (`tests/run-tests.php`).
+
+= 5.8.38 =
+* Hashtag-to-Headline Parsing Improvements:
+  1. Preserve Intentional Acronyms: Automatically keeps 2+ letter ALL-CAPS tokens (e.g., `MNT`, `GPD`, `USB`, `DAC`, `NAS`, `RISC-V`, `NVIDIA`, `ODROID-R1`, `AOOSTAR`, `HP`, `MSI`) in uppercase instead of forcing them to Title Case.
+  2. Smart Model Number & Version Preservation: Limits letter-number splitting to lowercase-ending words (such as `Librem5` -> `Librem 5` and `Spectra6` -> `Spectra 6`) so compact model codes and versions (`X4`, `X6`, `R1`, `G3`, `5v2`, `NW10U`, `BPI-M2C`, `HX470`, `8GB RAM`) stay intact.
+  3. Plural Acronyms & OS Product Names: Protects plural acronyms (`PCs`, `GPUs`, `SBCs`, `ROMs`, `OSes`) and compound OS/tech names (`ReactOS`, `SteamOS`, `LineageOS`, `PureOS`, `webOS`, `macOS`, `iOS`, `eReader`) from being split apart.
+  4. Headline Connector Casing: Uses natural headline capitalization for minor connector words (`a`, `an`, `the`, `for`, `of`, `on`, `in`, `to`, `with`, `and`, `as`, `from`) mid-phrase, honors intentional lowercase underscore-separated tokens (`_for_`, `_with_`, `_nano`, `_processor`), and lowercases leading `A`/`An` on non-first headline items when joined as a prose list.
+  5. Boundary-Aware Custom Glossary Matching: Tightened Pass 1.5 substring matching to respect word and CamelCase boundaries using protected placeholders so short glossary entries (like `ME`, `AI`, or `Mini`) never split unrelated words (`GamerCard`, `SailfishOS`, `MinimalistLightPhone`).
 
 = 5.8.37 =
 * Security Hardening & Bugfixes:

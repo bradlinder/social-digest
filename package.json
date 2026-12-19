@@ -1,6 +1,6 @@
 {
   "name": "social-digest-wordpress",
-  "version": "5.8.37",
+  "version": "5.8.39",
   "type": "module",
   "scripts": {
     "dev": "vite",
