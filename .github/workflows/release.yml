@@ -45,6 +45,22 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify Syntax, Version Sync & Tests
+        run: |
+          find social-digest.php includes tests -name '*.php' -exec php -l {} +
+          php tests/run-tests.php
+          node scripts/verify-all.cjs
+
       - name: Determine Version and Tag
         id: vars
         run: |
