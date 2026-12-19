@@ -3,12 +3,23 @@ Social Digest - Feature Roadmap & Release Status
 
 🎯 Immediate Recommended Next Steps (To Do List)
 ------------------------------------------------
-1. Phase 4: Admin Panel Architecture & Tab Modularization [Refactoring & Modularization]:
-   - Decompose monolithic `includes/admin.php` (~2,230 lines) by moving static admin CSS and JS into dedicated asset files (`assets/css/admin.css`, `assets/js/admin.js`).
+1. Hashtag Parsing & Workbench Title Generation:
+   - Live "Test a Hashtag" Preview in Settings: Add a single test input next to Custom Tag Title Overrides so hashtags can be tested immediately against active parsing rules and saved overrides without running a full digest fetch.
+   - Per-Card "Include in Headline" Checkboxes in Workbench: Allow selecting which specific candidate cards feed into the auto-generated digest title.
+   - Live Workbench Title Preview Synchronization: Dynamically recalculate the auto-generated title preview when pinning, excluding, reordering, or toggling headline-included cards (while preserving manual title edits).
+2. Reader UI — Accessible ALT Badge Popover:
+   - Replace browser `window.alert()` on `.social-alt-badge` clicks in `assets/js/smart-theme.js` with a lightweight, accessible inline caption toggle or popover (preserving backward compatibility with legacy inline `onclick` posts).
+3. Reliability, Security & WordPress Hygiene:
+   - Automated PHP Test Gate in GitHub Actions: Run `php -l`, `php tests/run-tests.php`, and `node scripts/verify-all.cjs` automatically on push and prior to release ZIP packaging in `.github/workflows/release.yml`.
+   - Cron & Publish Concurrency Lock: Add a short transient lock (~2 minutes) around digest publication and cron runs to prevent duplicate roundup posts if simultaneous WP-Cron triggers fire.
+   - Short-TTL OpenGraph Error Caching: Cache empty/failed OpenGraph scrapes (`403`/`429`/`5xx`) for ~15 minutes instead of 24 hours so transient rate limits recover quickly without dropping sites that serve valid `og:*` metadata.
+   - Clean `uninstall.php`: Add a standard WordPress uninstall handler to clear scheduled cron hooks and plugin transients on plugin deletion.
+4. Phase 4: Admin Panel Architecture & Tab Modularization [Refactoring & Modularization]:
+   - Decompose monolithic `includes/admin.php` (~2,630 lines) by moving static admin CSS and JS into dedicated asset files (`assets/css/admin.css`, `assets/js/admin.js`).
    - Extract individual tab views into clean, isolated partials under `includes/admin/` (`tab-settings.php`, `tab-workbench.php`, `tab-display.php`, `tab-logs.php`, `tab-diagnostics.php`, `tab-tools.php`) with explicit parameters.
-2. Phase 5: Feed Builder & API Clients Decomposition [Refactoring & Modularization]:
-   - Decompose `includes/feed-builder.php` (~1,050 lines) into ingestion, candidate scoring/filtering, and digest HTML assembly modules.
-   - Decompose `includes/api-clients.php` (~760 lines) into dedicated Bluesky (AT Protocol) and Mastodon (REST) client modules with shared HTTP retry/backoff utilities.
+5. Phase 5: Feed Builder & API Clients Decomposition [Refactoring & Modularization]:
+   - Decompose `includes/feed-builder.php` (~1,115 lines) into ingestion, candidate scoring/filtering, and digest HTML assembly modules.
+   - Decompose `includes/api-clients.php` (~775 lines) into dedicated Bluesky (AT Protocol) and Mastodon (REST) client modules with shared HTTP retry/backoff utilities.
 
 0. Release v5.8.23 Mobile-Friendly Hybrid Story Sequencing (Completed in v5.8.23)
 ----------------------------------------------------------------------------------
